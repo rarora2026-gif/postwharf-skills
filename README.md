@@ -43,13 +43,19 @@ The plugin brings PostWharf's server (`https://mcp.postwharf.com/mcp`) with it. 
 claude mcp add --transport http postwharf https://mcp.postwharf.com/mcp
 ```
 
+## Where your data goes
+
+The skills send nothing anywhere but PostWharf's own server, `mcp.postwharf.com`, which you sign in to. PostWharf publishes each post to the networks you connected, and keeps your posts, their files and how each one did, as its [privacy policy](https://postwharf.com/privacy) describes. Deleting your PostWharf account deletes them.
+
+`next-week` also writes its working files (`queue.json`, `posts.json`, `groups.json` and `next-week.md`) to the folder you run it in. Its script reads only those files and makes no network calls.
+
 ## next-week
 
 Reads the views, likes, comments, shares and saves your networks report for everything you posted through PostWharf, works out which subjects did better on each network and how sure that is, then writes and schedules the next seven days.
 
 It comes with the plugin. To add it on its own instead:
 
-**Claude app:** download [next-week.zip](https://github.com/rarora2026-gif/postwharf-skills/raw/main/dist/next-week.zip), then Customize, Skills, **+**, Create skill, Upload a skill. "Code execution and file creation" must be on under Settings, Capabilities.
+**Claude app:** download [next-week.zip](https://github.com/rarora2026-gif/postwharf-skills/releases/latest/download/next-week.zip), then Customize, Skills, **+**, Create skill, Upload a skill. "Code execution and file creation" must be on under Settings, Capabilities.
 
 **Claude Code:**
 
@@ -68,10 +74,10 @@ What to know before you run it:
 
 ## What is in this repository
 
-- `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`: the plugin, and the marketplace Claude installs it from.
+- `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`: the plugin, and the marketplace Claude installs it from. `.claude-plugin/icon.png` is its icon.
 - `skills/`: the instructions Claude follows, one folder per skill. `references/connection-and-honesty.md` holds the rules every skill keeps.
 - `skills/next-week/scripts/results.py`: the small Python script `next-week` uses to compare your posts.
-- `dist/next-week.zip`: `next-week` packed for the Claude apps. `bash build.sh` rebuilds it.
+- `build.sh`: checks the skills and packs `next-week` into `dist/next-week.zip` for the Claude apps. The zip is attached to each [release](https://github.com/rarora2026-gif/postwharf-skills/releases) rather than committed, because a plugin may carry no archive.
 - [`TESTING.md`](TESTING.md): what `next-week` returned when it was run, and what that changed.
 
 ## License

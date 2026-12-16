@@ -7,8 +7,8 @@ description: Check what PostWharf published, what is queued and what failed, wit
 
 Read [connection and honesty rules](../../references/connection-and-honesty.md).
 
-1. `health` first, so a network that only records deliveries is never reported as
-   published.
+1. `health` names the networks that publish for real. A delivery to a network it
+   does not name was recorded, not sent, and is never reported as published.
 2. `list_queue` for recent and scheduled posts, and `list_events` for the receipts
    (published, failed, cancelled) in the order they happened.
 3. For a post the person asks about, or any post that is failed or partial,

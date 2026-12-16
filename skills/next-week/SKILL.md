@@ -1,6 +1,6 @@
 ---
 name: next-week
-description: "Plans and schedules next week's social media posts from the ones that already worked. Reads the views and reactions of everything posted through PostWharf, finds which subjects did better on each network and how sure that is, writes a week of posts with a separate caption for each network, shows the whole plan, and schedules it in PostWharf after one yes. Use when the user says next week, plan my week, what should I post, what's working, schedule my posts, content calendar, or plan next week's posts. Needs PostWharf connected to Claude (the free plan is enough). With no history yet it plans a first week that gives the next run something to learn from."
+description: "Plans and schedules next week's social media posts from the ones that already worked. Reads the views and reactions of everything posted through PostWharf, finds which subjects did better on each network and how sure that is, writes a week of posts with a separate caption for each network, shows the whole plan, and schedules it in PostWharf after one yes. Use when the user says next week, plan my week, what should I post, what's working, schedule my posts, content calendar, or plan next week's posts. Needs PostWharf connected to Claude. With no history yet it plans a first week that gives the next run something to learn from."
 license: MIT
 ---
 
@@ -26,8 +26,8 @@ they are missing, stop here and give the one step that fixes it:
 
 > Connect PostWharf to Claude first. In the Claude app: **Customize**, **Connectors**, **+**, search **PostWharf**,
 > **Connect**. In Claude Code: type `/mcp`, pick postwharf and sign in. If postwharf is not in that list, run
-> `claude mcp add --transport http postwharf https://mcp.postwharf.com/mcp` first. The account is free at
-> postwharf.com: 20 posts a month, no card.
+> `claude mcp add --transport http postwharf https://mcp.postwharf.com/mcp` first. Signing in can make the
+> PostWharf account on the spot.
 
 There is nothing useful this skill can do without it, so do not plan a week from guesses instead.
 
@@ -85,8 +85,8 @@ the test, and that running the same command next week reads it.
 ## 3. Write the week
 
 Plan seven days, one post a day unless the user asked for another number. Start tomorrow when the files are here or in
-finished drafts; otherwise start the day after, so there is time to film. Skip days that already have a post. On the
-free plan a month holds 20 posts: if the plan would go over, say so before the yes.
+finished drafts; otherwise start the day after, so there is time to film. Skip days that already have a post. Every
+plan holds a set number of posts a month: if `schedule_many` refuses some for that, say which posts did not go in.
 
 - **Four posts from what worked**, when there is a pattern or an early sign: the same kind of subject with a new thing
   to say, never the same post again. Make one of the four in the other shape.
