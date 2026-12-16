@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Checks the skills and builds dist/<skill>.zip for upload to the Claude apps.
+# A skill that reads a file outside its own folder ships only in the plugin.
 #   bash build.sh          check, then rebuild the zips
 #   bash build.sh --check  check only
 set -euo pipefail
@@ -27,6 +28,9 @@ for name in sorted(os.listdir("skills")):
         bad += 1
         print(f"{name}: {p}")
     if problems or os.environ.get("CHECK"):
+        continue
+    if "](../" in text:  # reads a file outside its folder, so it works only inside the plugin
+        print(f"{name}: plugin only, no zip")
         continue
     os.makedirs("dist", exist_ok=True)
     with zipfile.ZipFile(f"dist/{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:

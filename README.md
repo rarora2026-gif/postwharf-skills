@@ -1,26 +1,53 @@
-# PostWharf skills for Claude
+# PostWharf for Claude
+
+The PostWharf plugin for Claude: publish and schedule social media posts from Claude, plan a week or a month of posts, and see what each network did with them.
 
 | Skill | Ask Claude | What you get |
 |---|---|---|
+| [`publish-posts`](skills/publish-posts/SKILL.md) | "Post this video to my Instagram and TikTok tonight at 7" | One post, shaped for each network, checked before it goes, and a link to each live post |
+| [`plan-calendar`](skills/plan-calendar/SKILL.md) | "Plan a month of posts, three a week" | The whole plan shown first, then queued in your workspace's time zone after one yes |
+| [`delivery-receipts`](skills/delivery-receipts/SKILL.md) | "Did anything fail to publish this week, and why?" | What went out, what is queued and what failed, in plain words with the fix, and how the posts did |
+| [`connect-channels`](skills/connect-channels/SKILL.md) | "Connect my LinkedIn" | A sign-in link you open yourself. Claude never asks for a password |
 | [`next-week`](#next-week) | "Plan next week's posts" | Which of your posts worked, a week of new ones with a caption for each network, and all of it scheduled after one yes |
+
+Nothing is posted until you say so. Claude shows you the text, the accounts and the time first.
+
+## Install
+
+**Claude Code:**
+
+```
+/plugin install postwharf --marketplace rarora2026-gif/postwharf-skills
+```
+
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add rarora2026-gif/postwharf-skills
+/plugin install postwharf@postwharf
+```
+
+Then type `/mcp`, pick **postwharf** and sign in. You choose the PostWharf workspace on the sign-in page.
+
+**Claude app:** Customize, Plugins, **Add**, Add marketplace, enter `rarora2026-gif/postwharf-skills`, then install **PostWharf**. Connect PostWharf under Customize, Connectors if it is not connected yet.
+
+The skills start on their own when you ask for something they do. In Claude Code you can also call one by name, such as `/postwharf:next-week`.
 
 ## What it needs
 
-[PostWharf](https://postwharf.com) connected to Claude. PostWharf posts to every network you connect and keeps how each post did. The free plan is enough: 20 posts a month, no card. Plans are at [postwharf.com/pricing](https://postwharf.com/pricing).
+A [PostWharf](https://postwharf.com) account. PostWharf posts to every network you connect and keeps how each post did. The free plan is enough: 20 posts a month, no card. Plans are at [postwharf.com/pricing](https://postwharf.com/pricing).
 
-**Claude app:** Customize, Connectors, **+**, search PostWharf, Connect.
-
-**Claude Code:**
+The plugin brings PostWharf's server (`https://mcp.postwharf.com/mcp`) with it. To use only the server, without the skills:
 
 ```bash
 claude mcp add --transport http postwharf https://mcp.postwharf.com/mcp
 ```
 
-Then type `/mcp`, pick **postwharf** and sign in.
-
 ## next-week
 
 Reads the views, likes, comments, shares and saves your networks report for everything you posted through PostWharf, works out which subjects did better on each network and how sure that is, then writes and schedules the next seven days.
+
+It comes with the plugin. To add it on its own instead:
 
 **Claude app:** download [next-week.zip](https://github.com/rarora2026-gif/postwharf-skills/raw/main/dist/next-week.zip), then Customize, Skills, **+**, Create skill, Upload a skill. "Code execution and file creation" must be on under Settings, Capabilities.
 
@@ -41,10 +68,12 @@ What to know before you run it:
 
 ## What is in this repository
 
-- `skills/next-week/SKILL.md`: the instructions Claude follows. `scripts/results.py` is the small Python script that compares your posts.
-- `dist/next-week.zip`: the same skill, packed for the Claude apps. `bash build.sh` rebuilds it.
-- [`TESTING.md`](TESTING.md): what the skill returned when it was run, and what that changed.
+- `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`: the plugin, and the marketplace Claude installs it from.
+- `skills/`: the instructions Claude follows, one folder per skill. `references/connection-and-honesty.md` holds the rules every skill keeps.
+- `skills/next-week/scripts/results.py`: the small Python script `next-week` uses to compare your posts.
+- `dist/next-week.zip`: `next-week` packed for the Claude apps. `bash build.sh` rebuilds it.
+- [`TESTING.md`](TESTING.md): what `next-week` returned when it was run, and what that changed.
 
 ## License
 
-MIT. The skill is free to use and change. PostWharf is a separate service with a free plan.
+MIT. The plugin and skills are free to use and change. PostWharf is a separate service with a free plan.

@@ -25,8 +25,9 @@ Look for the tools `get_workspace`, `list_channels`, `get_analytics` and `schedu
 they are missing, stop here and give the one step that fixes it:
 
 > Connect PostWharf to Claude first. In the Claude app: **Customize**, **Connectors**, **+**, search **PostWharf**,
-> **Connect**. In Claude Code: `claude mcp add --transport http postwharf https://mcp.postwharf.com/mcp`, then type
-> `/mcp`, pick postwharf and sign in. The account is free at postwharf.com: 20 posts a month, no card.
+> **Connect**. In Claude Code: type `/mcp`, pick postwharf and sign in. If postwharf is not in that list, run
+> `claude mcp add --transport http postwharf https://mcp.postwharf.com/mcp` first. The account is free at
+> postwharf.com: 20 posts a month, no card.
 
 There is nothing useful this skill can do without it, so do not plan a week from guesses instead.
 

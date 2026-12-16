@@ -1,0 +1,34 @@
+{
+  "name": "postwharf",
+  "displayName": "PostWharf",
+  "version": "1.0.0",
+  "description": "Write, schedule and publish social media posts to the accounts connected to your PostWharf workspace, plan a week or a month of posts, and read back a delivery receipt and the figures for each network.",
+  "author": {
+    "name": "Eternum Capital FZE LLC",
+    "url": "https://postwharf.com",
+    "email": "support@postwharf.com"
+  },
+  "homepage": "https://postwharf.com/mcp",
+  "repository": "https://github.com/rarora2026-gif/postwharf-skills",
+  "license": "MIT",
+  "keywords": [
+    "postwharf",
+    "social-media",
+    "scheduling",
+    "publishing",
+    "content-calendar",
+    "social-posts",
+    "mcp"
+  ],
+  "icon": "./assets/postwharf-icon.png",
+  "documentationUrl": "https://postwharf.com/mcp",
+  "supportUrl": "https://postwharf.com/contact",
+  "privacyPolicyUrl": "https://postwharf.com/privacy",
+  "termsOfServiceUrl": "https://postwharf.com/terms",
+  "mcpServers": {
+    "postwharf": {
+      "type": "http",
+      "url": "https://mcp.postwharf.com/mcp"
+    }
+  }
+}
