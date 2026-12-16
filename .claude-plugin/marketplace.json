@@ -9,10 +9,16 @@
   "plugins": [
     {
       "name": "postwharf",
-      "source": "./",
+      "source": "./claude-plugin",
       "description": "Write, schedule and publish social media posts to the accounts connected to your PostWharf workspace, plan a week or a month of posts, and read back a delivery receipt and the figures for each network.",
       "category": "productivity",
-      "tags": ["social-media", "scheduling", "publishing", "content-calendar", "mcp"]
+      "tags": [
+        "social-media",
+        "scheduling",
+        "publishing",
+        "content-calendar",
+        "mcp"
+      ]
     }
   ]
 }

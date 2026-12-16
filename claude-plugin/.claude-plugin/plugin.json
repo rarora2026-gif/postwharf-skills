@@ -1,7 +1,7 @@
 {
   "name": "postwharf",
   "displayName": "PostWharf",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Write, schedule and publish social media posts to the accounts connected to your PostWharf workspace, plan a week or a month of posts, and read back a delivery receipt and the figures for each network.",
   "author": {
     "name": "Eternum Capital FZE LLC",
